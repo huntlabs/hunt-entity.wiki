@@ -8,7 +8,7 @@ class UserInfo : Model {
     @AutoIncrement @PrimaryKey 
     int id;
 
-    @Length(0,50)
+    @Length(0,50,"length must be between 0 and 50")
     string nickName;
     @Max(150)
     int age;
