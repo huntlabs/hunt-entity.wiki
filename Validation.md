@@ -15,13 +15,13 @@ class UserInfo : Model {
 
 }
 ```
-### Make Valid
+### Example
 ```D
-       auto query = em.createQuery!UserInfo("select u from UserInfo u");
-	auto uinfos = query.getResultList();
-	foreach(u;uinfos)
-	{
-           auto result = u.valid();
+   auto query = em.createQuery!UserInfo("select u from UserInfo u");
+   auto uinfos = query.getResultList();
+   foreach(u;uinfos)
+   {
+     auto result = u.valid();
 
     if (result.isValid() == false)
     {
@@ -31,5 +31,5 @@ class UserInfo : Model {
             writeln("%s: %s", key, message);
         }
     }
-         }
+    }
 ```
