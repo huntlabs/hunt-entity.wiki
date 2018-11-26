@@ -3,9 +3,9 @@
 ## Model
 ```
 @Table("UserInfo")
-class UInfo  {
+class UInfo : Model {
 
-    mixin MakeEntity;
+    mixin MakeModel;
 
     @AutoIncrement @PrimaryKey 
     int id;
@@ -17,9 +17,9 @@ class UInfo  {
 }
 
 @Table("AppInfo")
-class AppInfo  {
+class AppInfo : Model {
 
-    mixin MakeEntity;
+    mixin MakeModel;
 
     @AutoIncrement @PrimaryKey 
     int id;
@@ -31,9 +31,9 @@ class AppInfo  {
 }
 
 @Table("LoginInfo")
-class LoginInfo
+class LoginInfo : Model
 {
-    mixin MakeEntity;
+    mixin MakeModel;
 
     @AutoIncrement @PrimaryKey 
     int id;
@@ -85,16 +85,16 @@ class LoginInfo
 
 	}
 
-	auto query4 = em.createEqlQuery!(LoginInfo)(" select a.id, a.create_time ,b.nickName  from LoginInfo a left join a.uinfo b where a.id in (?,?) order by a.id desc limit 0 ,1 ;");
-	query4.setParameter(1,2);
-	query4.setParameter(2,1);
+	auto query4 = em.createEqlQuery!(LoginInfo)(" select a.id, a.create_time ,b.nickName  from LoginInfo a left join a.uinfo b where a.id in (:id1,:id2) order by a.id desc limit 0 ,1 ;");
+	query4.setParameter("id1",2);
+	query4.setParameter("id2",1);
 	foreach(d ; query4.getResultList())
 	{
 		logDebug("Mixed Results( %s , %s , %s ) ".format(d.id,d.create_time,d.uinfo.nickName));
 	}
 
-	auto query5 = em.createEqlQuery!(LoginInfo)(" select a, b ,c from LoginInfo a left join a.uinfo b  join a.app c where a.id = ? order by a.id desc;");
-	query5.setParameter(1,2);
+	auto query5 = em.createEqlQuery!(LoginInfo)(" select a, b ,c from LoginInfo a left join a.uinfo b  join a.app c where a.id = :id order by a.id desc;");
+	query5.setParameter("id",2);
 	foreach(d ; query5.getResultList())
 	{
 		logDebug("LoginInfo.UInfo( %s , %s , %s ) ".format(d.uinfo.id,d.uinfo.nickName,d.uinfo.age));
@@ -104,15 +104,15 @@ class LoginInfo
 ```
 ## Update Statement
 ```
-       auto update = em.createEqlQuery!(UInfo)(" update UInfo u set u.age = ? where u.id = ? "); // update UInfo u set u.age = 5 where u.id = 2
-	update.setParameter(2,2);
-	update.setParameter(1,5);
+       auto update = em.createEqlQuery!(UInfo)(" update UInfo u set u.age = :age where u.id = :id "); // update UInfo u set u.age = 5 where u.id = 2
+	update.setParameter("age",2);
+	update.setParameter("id",5);
 	logDebug(" update result : ",update.exec());
 ```
 
 ## Delete Statement
 ```
-        auto del = em.createEqlQuery!(UInfo)(" delete UInfo u where u.id = ? "); 
-	del.setParameter(1,3);
+        auto del = em.createEqlQuery!(UInfo)(" delete UInfo u where u.id = :id  "); 
+	del.setParameter("id",3);
 	logDebug(" del result : ",del.exec());
 ```
