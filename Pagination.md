@@ -16,7 +16,7 @@ class User
     string name;
 }
 
-auto query = em.createQuery!User("SELECT * FROM User", new Pageable(0, 10));
+auto query = em.createQuery!User("SELECT u FROM User", new Pageable(0, 10));
 auto page = query.getPageResult();
 
 logDebug("Page NO: %s, size of Page: %s, Total Pages: %s, Total: %s".format(page.getNumber(), page.getSize(), page.getTotalPages(), page.getTotalElements()));
@@ -45,7 +45,7 @@ class User
     string name;
 }
 
-auto query = em.createQuery!User("SELECT * FROM User").setFirstResult(10).setMaxResults(20);
+auto query = em.createQuery!User("SELECT u FROM User").setFirstResult(10).setMaxResults(20);
 
 foreach (user; query.getResultList())
 {
